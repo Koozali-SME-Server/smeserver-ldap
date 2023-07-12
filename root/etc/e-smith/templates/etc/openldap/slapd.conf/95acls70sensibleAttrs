@@ -1,0 +1,11 @@
+{
+
+# Array of attrs which should not be visible anonymously
+@anon = ();
+
+# Array of attrs which should not be visible by other users
+@users = ();
+
+$OUT .= '';
+
+}

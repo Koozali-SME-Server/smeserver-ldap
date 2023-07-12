@@ -1,0 +1,7 @@
+{
+
+	#this has been replaced by TLSProtocolMin with new default
+	$DB->get_prop_and_delete('ldap', 'SSLv3');
+
+
+}

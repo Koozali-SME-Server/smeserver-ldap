@@ -1,0 +1,10 @@
+{
+
+$anonAccess = (($ldap{'AnonymousAccess'} || 'enabled')  eq 'enabled') ? 'read':'none';
+$OUT .= '';
+}
+access to *
+        by users        read
+        by anonymous    {"$anonAccess";}
+        by *            none
+

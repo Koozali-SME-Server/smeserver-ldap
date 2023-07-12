@@ -1,0 +1,8 @@
+{
+
+# Sensible attributes related to shadowAccount
+push @anon, qw/shadowExpire shadowFlag shadowInactive shadowLastChange shadowMax shadowMin shadowWarning/; 
+
+$OUT .= '';
+
+}

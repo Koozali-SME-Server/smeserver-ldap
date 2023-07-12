@@ -1,0 +1,8 @@
+{
+
+# Sensible attributes related to posixAccount
+push @anon, qw/loginShell gidNumber homeDirectory uidNumber/;
+
+$OUT .= '';
+
+}

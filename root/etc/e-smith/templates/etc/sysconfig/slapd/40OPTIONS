@@ -1,0 +1,4 @@
+
+# Any custom options
+SLAPD_OPTIONS=" -4 -d { $ldap{LogLevel} || 256 } -s 0 "
+
