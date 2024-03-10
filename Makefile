@@ -1,6 +1,6 @@
-# Makefile for source rpm: e-smith-ldap
+# Makefile for source rpm: smeserver-ldap
 # $Id: Makefile,v 1.1 2016/02/05 16:04:52 stephdl Exp $
-NAME := e-smith-ldap
+NAME := smeserver-ldap
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common

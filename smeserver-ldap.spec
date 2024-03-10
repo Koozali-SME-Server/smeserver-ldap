@@ -1,10 +1,10 @@
 # $Id: e-smith-ldap.spec,v 1.24 2023/02/06 06:31:53 jpp Exp $
 
-Summary: e-smith server and gateway - LDAP module
-%define name e-smith-ldap
+Summary: smeserver server and gateway - LDAP module
+%define name smeserver-ldap
 Name: %{name}
 %define version 5.6.0
-%define release 18
+%define release 19
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -24,10 +24,14 @@ Requires: e-smith-formmagick >= 1.4.0-9
 BuildRequires: e-smith-devtools >= 1.13.1-03
 AutoReqProv: no
 
+Provides: e-smith-ldap
 %description
-e-smith server and gateway software - LDAP module.
+smeserver server and gateway software - LDAP module.
 
 %changelog
+* Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 5.6.0-19.sme
+- Rename to smeserver-ldap [SME: 12359]
+
 * Wed Jul 12 2023 cvs2git.sh aka Brian Read <brianr@koozali.org> 5.6.0-18.sme
 - Roll up patches and move to git repo [SME: 12338]
 
