@@ -3,8 +3,8 @@
 Summary: smeserver server and gateway - LDAP module
 %define name smeserver-ldap
 Name: %{name}
-%define version 5.6.0
-%define release 19
+%define version 11.0.0
+%define release 1
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -29,6 +29,9 @@ Provides: e-smith-ldap
 smeserver server and gateway software - LDAP module.
 
 %changelog
+* Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
+- Update Release and Version to base version and 1st release for SME11 [SME: 12518]
+
 * Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 5.6.0-19.sme
 - Rename to smeserver-ldap [SME: 12359]
 
