@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - LDAP module
 %define name smeserver-ldap
 Name: %{name}
 %define version 11.0.0
-%define release 1
+%define release 2
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -13,15 +13,15 @@ Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildArchitectures: noarch
-Requires: e-smith-base
-Requires: e-smith-lib >= 1.15.1-16
+Requires: smeserver-base
+Requires: smeserver-lib >= 1.15.1-16
 Requires: openldap >= 2.0.0
 Requires: openldap-clients
 Requires: openldap-servers
 Requires: perl(Net::LDAP)
 Requires: libdb4-utils
-Requires: e-smith-formmagick >= 1.4.0-9
-BuildRequires: e-smith-devtools >= 1.13.1-03
+Requires: smeserver-formmagick >= 1.4.0-9
+BuildRequires: smeserver-devtools >= 1.13.1-03
 AutoReqProv: no
 
 Provides: e-smith-ldap
@@ -29,6 +29,9 @@ Provides: e-smith-ldap
 smeserver server and gateway software - LDAP module.
 
 %changelog
+* Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-2.sme
+- Change Requires: e-smith- to Requires:smeserver-
+
 * Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
 - Update Release and Version to base version and 1st release for SME11 [SME: 12518]
 
