@@ -1,6 +1,6 @@
 [Unit]
 Description=Koozali SME Server ldap.init
-After=syslog.target network-online.target ldap.service
+After=syslog.target network-online.target ldap.service smbd.service nmbd.service
 
 [Service]
 Type=forking
