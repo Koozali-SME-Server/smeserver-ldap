@@ -6,6 +6,6 @@
 	sharedscripts
 	postrotate
 		# OpenLDAP logs via syslog, restart syslog if running
-		/bin/kill -HUP `cat /var/run/syslogd.pid 2> /dev/null` 2> /dev/null || true
+		/usr/bin/systemctl -s HUP kill rsyslog.service  2> /dev/null || true
 	endscript
 }

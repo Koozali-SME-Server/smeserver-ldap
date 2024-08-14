@@ -21,6 +21,7 @@ TimeoutStartSec=300
 Restart=always
 
 ExecStopPost=/sbin/e-smith/systemd/ldap-finish
+SyslogIdentifier=ldap
 
 [Install]
 WantedBy=sme-server.target

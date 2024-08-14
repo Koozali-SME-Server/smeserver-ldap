@@ -8,6 +8,8 @@ use Date::Parse;
 use esmith::ConfigDB;
 use esmith::AccountsDB;
 use esmith::util;
+use utf8;
+use esmith::util::ldap;
 use Getopt::Long qw(:config bundling);
 
 $ENV{'PATH'} = '/bin:/usr/bin:/sbin:/usr/sbin';
@@ -97,8 +99,8 @@ foreach my $acct ($a->get('admin'), $a->users, $a->groups, $a->ibays, $a->get_al
             push @{$data->{$dn}->{objectclass}}, 'inetOrgPerson';
             $data->{$dn}->{mail} = "$key\@$domain";
             @{$data->{$dn}}{qw/givenname sn telephonenumber o ou l street/} =
-                map { $acct->prop($_) || [] } qw/FirstName LastName Phone Company Dept City Street/;
-            $data->{$dn}->{cn} = $acct->prop('FirstName').' '.$acct->prop('LastName');
+                map { stringToASCII($acct->prop($_)) || [] } qw/FirstName LastName Phone Company Dept City Street/;
+            $data->{$dn}->{cn} = stringToASCII($acct->prop('FirstName').' '.$acct->prop('LastName'));
         }
         else {
             push @{$data->{$dn}->{objectclass}}, 'account';

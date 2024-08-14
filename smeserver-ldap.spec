@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - LDAP module
 %define name smeserver-ldap
 Name: %{name}
 %define version 11.0.0
-%define release 7
+%define release 8
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -14,7 +14,7 @@ Source: %{name}-%{version}.tar.xz
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildArchitectures: noarch
 Requires: smeserver-base
-Requires: smeserver-lib >= 1.15.1-16
+Requires: smeserver-lib >= 11.0.0-7 
 Requires: openldap >= 2.0.0
 Requires: openldap-clients
 Requires: openldap-servers
@@ -29,6 +29,11 @@ Provides: e-smith-ldap
 smeserver server and gateway software - LDAP module.
 
 %changelog
+* Tue Aug 13 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-8.sme
+- ldif-fix filter string accepting only ascii [SME: 12720]
+- fix logrotate does not fill new log [SME: 12673]
+- fix prestart script logs to messages [SME: 12693]
+
 * Wed Apr 17 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-7.sme
 - fix ldap.init fails as starts before samba [SME: 12570]
 
