@@ -1,4 +1,6 @@
 #ldap
 :programname, isequal, "slapd"            /var/log/ldap/ldap.log
 & stop
+:programname, isequal, "ldap"            /var/log/ldap/ldap.log
+& stop
 
