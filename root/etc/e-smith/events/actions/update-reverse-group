@@ -37,7 +37,8 @@ my $c = esmith::ConfigDB->open_ro;
 my $a = esmith::AccountsDB->open_ro;
 
 # TODO : enabled by default ?
-my $reverse = $i->prop('LdapReverseGroups') || 'disabled';
+my $l = $c->get('ldap')
+my $reverse = $l->prop('LdapReverseGroups') || 'disabled';
 my $x = 0;
 
 exit (0) if ($reverse eq 'disabled');

@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - LDAP module
 %define name smeserver-ldap
 Name: %{name}
 %define version 11.0.0
-%define release 13
+%define release 14
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -31,7 +31,7 @@ Provides: e-smith-ldap
 smeserver server and gateway software - LDAP module.
 
 %changelog
-* Sat Sep 06 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-13.sme
+* Sat Sep 06 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-14.sme
 - add support of posixMemberOf,preferredMail,extensionNumber,desktopLoginShell [SME: 10590]
   TODO: improve integration of posixMemberOf
 
