@@ -3,4 +3,5 @@
 index   objectClass,uid,uidNumber,gidNumber     eq
 index   memberUid                               eq
 index   cn,mail,surname,givenname               eq,subinitial
-
+index   posixMemberOf                           eq
+index   preferredMail                           eq,subinitial

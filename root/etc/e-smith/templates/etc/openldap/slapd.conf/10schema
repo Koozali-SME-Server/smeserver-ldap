@@ -5,3 +5,4 @@ include         /etc/openldap/schema/inetorgperson.schema
 include         /etc/openldap/schema/nis.schema
 include         /etc/openldap/schema/redhat/rfc822-MailMember.schema
 include         /etc/openldap/schema/mailRelatedObject.schema
+include         /etc/openldap/schema/koozaliExtra.schema
