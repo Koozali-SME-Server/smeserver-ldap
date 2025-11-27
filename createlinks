@@ -2,8 +2,6 @@
 
 use esmith::Build::CreateLinks qw(:all);
 
-panel_link("directory", "manager");
-
 foreach (qw(ldap.conf slapd.conf))
 {
 templates2events("/etc/openldap/$_",
