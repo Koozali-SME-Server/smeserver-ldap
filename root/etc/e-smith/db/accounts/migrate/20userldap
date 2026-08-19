@@ -1,0 +1,12 @@
+{
+   
+    foreach my $user ($DB->get_all_by_prop(type => 'user'))
+    {
+        #City Company Dept Phone Street
+        $user->set_prop("City", ${'ldap'}{'defaultCity'}) if  ( !defined($user->prop('City') ) or $user->prop('City') eq "");
+        $user->set_prop("Company", ${'ldap'}{'defaultCompany'}) if  ( !defined($user->prop('Company') ) or $user->prop('Company') eq "");
+        $user->set_prop("Dept", ${'ldap'}{'defaultDepartment'}) if  ( !defined($user->prop('Dept') ) or $user->prop('Dept') eq "");
+        $user->set_prop("Phone", ${'ldap'}{'defaultPhoneNumber'}) if  ( !defined($user->prop('Phone') ) or $user->prop('Phone') eq "");
+        $user->set_prop("Street", ${'ldap'}{'defaultStreet'}) if  ( !defined($user->prop('Street') ) or $user->prop('Street') eq "");
+    }
+}

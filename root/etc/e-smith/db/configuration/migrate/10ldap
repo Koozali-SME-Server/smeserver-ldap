@@ -1,0 +1,9 @@
+{
+    my $sa = $DB->get("ldap") or return;
+    $DB->set_prop('ldap', "defaultCompany", "XYZ Corporation") if  ( !defined(${'ldap'}{'defaultCompany'}) or  ${'ldap'}{'defaultCompany'} eq "");
+    $DB->set_prop('ldap', "defaultDepartment", "Main") if  ( !defined(${'ldap'}{'defaultDepartment'}) or  ${'ldap'}{'defaultDepartment'} eq "");
+    $DB->set_prop('ldap', "defaultStreet", "123 Main Street") if  ( !defined(${'ldap'}{'defaultStreet'}) or  ${'ldap'}{'defaultStreet'} eq "");
+    $DB->set_prop('ldap', "defaultCity", "Ottawa") if  ( !defined(${'ldap'}{'defaultCity'}) or  ${'ldap'}{'defaultCity'} eq "");
+    $DB->set_prop('ldap', "defaultPhoneNumber", "555-5555") if  ( !defined(${'ldap'}{'defaultPhoneNumber'}) or  ${'ldap'}{'defaultPhoneNumber'} eq "");
+
+}
