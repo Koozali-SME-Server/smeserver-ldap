@@ -32,7 +32,7 @@ smeserver server and gateway software - LDAP module.
 
 %changelog
 * Mon Dec 07 2026 Brian Read <brianr@koozali.org> 11.0.0-17.sme
-- Harden BDB log settings to prevent BDB0060 region panics: raise set_lg_max/regionmax/bsize/cache and checkpoint more frequently (64 1)
+- Harden BDB log settings to prevent BDB0060 region panics: raise set_lg_max/regionmax/bsize/cache and checkpoint more frequently (64 1) [SME: 13891]
 
 * Wed Aug 19 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-16.sme
 - fill empty user or generic ldap entries [SME: 13704]
