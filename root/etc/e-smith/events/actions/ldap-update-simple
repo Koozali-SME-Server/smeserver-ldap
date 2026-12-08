@@ -93,6 +93,27 @@ foreach my $acct (@accounts)
     my $desc = undef;
     my $dn;
 
+    if ($type eq "user")
+    {
+        # tidy mailboxRelatedObject on SME11.1  (SME:13888)
+        my $group_dn = "cn=$key,ou=Groups,$base";
+        my $search = $ldap->search(
+            base   => $group_dn,
+            scope  => 'base',
+            filter => '(objectClass=mailboxRelatedObject)',
+            attrs  => ['objectClass'],
+        );
+
+        if (!$search->code && $search->count > 0) {
+            my $mod = $ldap->modify(
+                $group_dn,
+                delete => { objectClass => ['mailboxRelatedObject'] }
+            );
+            warn "Failed to remove mailboxRelatedObject from $group_dn: " . $mod->error
+                if $mod->code;
+        }
+    }
+
     if ($type =~ m{^(?:user|group|ibay|machine)$} or $key eq 'admin')
     {
         #------------------------------------------------------------
