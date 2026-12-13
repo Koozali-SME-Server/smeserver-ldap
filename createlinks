@@ -21,11 +21,19 @@ templates2events("/etc/sysconfig/slapd",
             smeserver-ldap-update
         ));
 
-
+event_link("update-reverse-group", "ldap-update", "92");
+event_link("update-reverse-group", "bootstrap-console-save", "92");
+event_link("update-reverse-group", "group-delete", "92");
+event_link("update-reverse-group", "group-modify", "92");
+event_link("update-reverse-group", "group-create", "92");
 event_link("ldap-update-simple", "group-create", "95");
 event_link("ldap-update-simple", "group-modify", "95");
 event_link("ldap-delete", "group-delete", "55");
 
+
+event_link("update-reverse-group", "user-delete", "92");
+event_link("update-reverse-group", "user-modify", "92");
+event_link("update-reverse-group", "user-create", "92");
 event_link("ldap-update-simple", "user-create", "95");
 event_link("ldap-update-simple", "user-modify", "95");
 event_link("ldap-update-simple", "user-modify-admin", "95");
@@ -65,6 +73,7 @@ my $event="smeserver-ldap-update";
 # systemd-specific action mandatory for this package-update event
 event_link("systemd-reload", $event, "89");
 event_link("systemd-default", $event, "88");
+event_link("update-reverse-group", $event, "92");
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/ldap");
 event_link("ldap-update",   $event , "80");
 templates2events("/etc/rsyslog.conf", $event);
