@@ -1,4 +1,4 @@
-attributetype ( 1.3.6.1.4.1.37518.1.1.2.1 NAME 'posixMemberOf'
+attributetype ( 1.3.6.1.4.1.37518.1.1.2.1 NAME 'MemberOf'
         EQUALITY caseExactIA5Match
         SUBSTR caseExactIA5SubstringsMatch
         SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 )
@@ -19,3 +19,8 @@ attributetype ( 1.3.6.1.4.1.37518.1.1.2.4 NAME 'desktopLoginShell'
         DESC 'The path to the login shell for desktop machines'
         EQUALITY caseExactIA5Match
         SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 SINGLE-VALUE )
+
+objectclass ( 1.3.6.1.4.1.37518.1.1.1.1 NAME 'SMEUser'
+        DESC 'Koozali SME Server User'
+        SUP top AUXILIARY
+        MAY ( MemberOf $ preferredMail $ extensionNumber $ desktopLoginShell))

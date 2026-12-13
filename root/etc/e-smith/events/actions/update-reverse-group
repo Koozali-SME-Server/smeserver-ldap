@@ -37,14 +37,12 @@ my $c = esmith::ConfigDB->open_ro;
 my $a = esmith::AccountsDB->open_ro;
 
 # TODO : enabled by default ?
-my $l = $c->get('ldap')
-my $reverse = $l->prop('LdapReverseGroups') || 'disabled';
+my $l = $c->get('ldap');
 my $x = 0;
 
 exit (0) if ($reverse eq 'disabled');
 
 # TODO : either migrate this code to esmith::ldap or use it there.
-my $l = $c->get('ldap');
 my $status = $l->prop('status') || "disabled";
 unless ($status eq "enabled" ){
     warn "Not running action script $0, LDAP service not enabled!\n";
@@ -64,6 +62,7 @@ my $account;
 my $event = shift || die "Event name must be specified";
 if ($event eq 'ldap-update' or
     $event eq 'bootstrap-ldap-save' or
+    $event eq 'smeserver-ldap-update' or
     $event =~ m/group\-(create|modify|delete)/){
     @accounts = ($a->users);
     push(@accounts, $a->get('admin'));
@@ -108,11 +107,11 @@ foreach my $acct (@accounts){
     my @oldgroups = ();
     foreach my $entry ($result->all_entries()){
         push @oc, $entry->get_value('objectClass');
-        push @oldgroups, $entry->get_value('posixMemberOf');
+        push @oldgroups, $entry->get_value('MemberOf');
     }
 
-    unless (grep { $_ =~ /iPasserelleUser/i } @oc){
-        push @oc, 'iPasserelleUser';
+    unless (grep { $_ =~ /SMEUser/i } @oc){
+        push @oc, 'SMEUser';
 
         $result = $ldap->modify(
                      "uid=$key,ou=Users,$base",
@@ -133,7 +132,7 @@ foreach my $acct (@accounts){
         $result = $ldap->modify(
                      "uid=$key,ou=Users,$base",
                          replace => {
-                             posixMemberOf => \@groups
+                             MemberOf => \@groups
                          }
               );
         $result->code && ($x = 255, warn "failed to modify entry uid=$key,ou=Users,$base: ", $result->error);

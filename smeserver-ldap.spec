@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - LDAP module
 %define name smeserver-ldap
 Name: %{name}
 %define version 11.0.0
-%define release 18
+%define release 19
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL2.0
@@ -31,6 +31,9 @@ Provides: e-smith-ldap
 smeserver server and gateway software - LDAP module.
 
 %changelog
+* Sat Dec 12 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-19.sme
+- add support for MemberOf [SME: 10590]
+
 * Tue Dec 08 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-18.sme
 - tidy mailboxRelatedObject from user groups [SME: 13895]
 
