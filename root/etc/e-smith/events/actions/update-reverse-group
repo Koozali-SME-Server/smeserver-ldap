@@ -40,8 +40,6 @@ my $a = esmith::AccountsDB->open_ro;
 my $l = $c->get('ldap');
 my $x = 0;
 
-exit (0) if ($reverse eq 'disabled');
-
 # TODO : either migrate this code to esmith::ldap or use it there.
 my $status = $l->prop('status') || "disabled";
 unless ($status eq "enabled" ){
